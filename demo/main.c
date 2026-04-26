@@ -42,7 +42,7 @@ int test1()
     worker_t w2;
     w2.id = 1;
     w2.start = time(0);
-    w2.end = w.start + 10;
+    w2.end = w2.start + 10;
     w2.work = simple_work;
 
     add_worker(&w2);
@@ -54,6 +54,7 @@ int test1()
     int results[2] = { -1, -1 };
     t.id = 0;
     t.data = data;
+    t.start = time(0);
     t.results = results;
     t.capacity = 2;
     t.task_function = square;
@@ -68,6 +69,7 @@ int test1()
     return 0;
 
     printf("Test1 passed.\n");
+    destroy_plant();
 }
 
 int main()
